@@ -406,6 +406,55 @@ function Portfolio() {
         </div>
       </Section>
 
+      {/* Contact / Send Message */}
+      <Section
+        id="contact"
+        eyebrow="Contact"
+        title={<>Send me a <span className="text-gradient">message</span></>}
+      >
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            const name = encodeURIComponent(String(fd.get("name") || ""));
+            const msg = encodeURIComponent(String(fd.get("message") || ""));
+            window.location.href = `mailto:muneeraparveen2k5@gmail.com?subject=Hello from ${name}&body=${msg}`;
+          }}
+          className="glass mx-auto grid max-w-2xl gap-4 rounded-2xl p-6 md:p-8"
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            <input
+              name="name"
+              required
+              placeholder="Your name"
+              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+            />
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder="Your email"
+              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+            />
+          </div>
+          <textarea
+            name="message"
+            required
+            rows={5}
+            placeholder="Your message..."
+            className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:shadow-sky-500/60"
+          >
+            <Send className="h-4 w-4" />
+            Send Message
+          </button>
+        </form>
+      </Section>
+
+
       {/* Footer */}
       <footer className="relative border-t border-white/5 mt-10">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-16 text-center">
