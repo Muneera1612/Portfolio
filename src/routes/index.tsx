@@ -15,6 +15,8 @@ import {
   GraduationCap,
   Briefcase,
   Sparkles,
+  Download,
+  Send,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -131,7 +133,7 @@ function Portfolio() {
             <span className="text-gradient">Muneera.P</span>
           </a>
           <ul className="hidden gap-8 text-sm text-slate-400 md:flex">
-            {["About", "Skills", "Work", "Education"].map((l) => (
+            {["About", "Skills", "Work", "Education", "Contact"].map((l) => (
               <li key={l}>
                 <a
                   href={`#${l.toLowerCase()}`}
@@ -184,10 +186,19 @@ function Portfolio() {
               <ArrowUpRight className="h-4 w-4 transition group-hover:rotate-45" />
             </a>
             <a
-              href="#about"
+              href="/resume.pdf"
+              download
+              className="group inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-400/10 px-6 py-3 text-sm font-semibold text-sky-200 backdrop-blur transition hover:bg-sky-400/20"
+            >
+              <Download className="h-4 w-4" />
+              Download Resume
+            </a>
+            <a
+              href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur transition hover:bg-white/10"
             >
-              About me
+              <Send className="h-4 w-4" />
+              Send Message
             </a>
           </div>
 
@@ -208,13 +219,9 @@ function Portfolio() {
 
           <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-sky-500/30 via-indigo-500/20 to-purple-500/30 blur-3xl" />
 
-          <div className="relative h-[78%] w-[78%] animate-float overflow-hidden rounded-full glow-ring">
-            <img
-              src={galaxy}
-              alt=""
-              className="absolute inset-0 h-full w-full scale-150 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0b1226]/30 to-[#05060f]/70" />
+          <div className="relative h-[78%] w-[78%] animate-float overflow-hidden rounded-full glow-ring bg-black">
+            <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-black" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-sky-500/10 via-transparent to-indigo-500/10" />
             <img
               src={muneera}
               alt="Muneera Parveen H"
@@ -398,6 +405,55 @@ function Portfolio() {
           ))}
         </div>
       </Section>
+
+      {/* Contact / Send Message */}
+      <Section
+        id="contact"
+        eyebrow="Contact"
+        title={<>Send me a <span className="text-gradient">message</span></>}
+      >
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            const name = encodeURIComponent(String(fd.get("name") || ""));
+            const msg = encodeURIComponent(String(fd.get("message") || ""));
+            window.location.href = `mailto:muneeraparveen2k5@gmail.com?subject=Hello from ${name}&body=${msg}`;
+          }}
+          className="glass mx-auto grid max-w-2xl gap-4 rounded-2xl p-6 md:p-8"
+        >
+          <div className="grid gap-4 md:grid-cols-2">
+            <input
+              name="name"
+              required
+              placeholder="Your name"
+              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+            />
+            <input
+              name="email"
+              type="email"
+              required
+              placeholder="Your email"
+              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+            />
+          </div>
+          <textarea
+            name="message"
+            required
+            rows={5}
+            placeholder="Your message..."
+            className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:shadow-sky-500/60"
+          >
+            <Send className="h-4 w-4" />
+            Send Message
+          </button>
+        </form>
+      </Section>
+
 
       {/* Footer */}
       <footer className="relative border-t border-white/5 mt-10">
