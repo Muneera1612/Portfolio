@@ -219,13 +219,9 @@ function Portfolio() {
 
           <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-sky-500/30 via-indigo-500/20 to-purple-500/30 blur-3xl" />
 
-          <div className="relative h-[78%] w-[78%] animate-float overflow-hidden rounded-full glow-ring">
-            <img
-              src={galaxy}
-              alt=""
-              className="absolute inset-0 h-full w-full scale-150 object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#0b1226]/30 to-[#05060f]/70" />
+          <div className="relative h-[78%] w-[78%] animate-float overflow-hidden rounded-full glow-ring bg-black">
+            <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-black" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-sky-500/10 via-transparent to-indigo-500/10" />
             <img
               src={muneera}
               alt="Muneera Parveen H"
