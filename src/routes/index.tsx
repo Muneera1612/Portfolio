@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import muneera from "@/assets/muneera-cutout.png";
-import galaxy from "@/assets/galaxy.jpg";
 import {
   Github,
   Linkedin,
@@ -14,130 +14,157 @@ import {
   BrainCircuit,
   GraduationCap,
   Briefcase,
-  Sparkles,
   Download,
   Send,
+  Zap,
+  Award,
+  Sparkles,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Muneera Parveen H — AI & Data Science Portfolio" },
+      { title: "MUNEERA.DEV — Cyberpunk AI Portfolio" },
       {
         name: "description",
         content:
-          "Portfolio of Muneera Parveen H, AI & Data Science student and aspiring Machine Learning Engineer.",
-      },
-      { property: "og:title", content: "Muneera Parveen H — AI & DS Portfolio" },
-      {
-        property: "og:description",
-        content: "AI & Data Science student & aspiring ML Engineer.",
+          "Muneera Parveen — B.Tech AI & Data Science student building intelligent systems with code, curiosity, and a touch of neon.",
       },
     ],
   }),
   component: Portfolio,
 });
 
+const NAV = ["About", "Skills", "Projects", "Experience", "Education", "Certs", "Contact"];
+
 const skills = [
-  { icon: Cpu, title: "Programming", items: ["Java", "Python", "C"] },
-  {
-    icon: Wrench,
-    title: "Frameworks & Tools",
-    items: ["Git", "GitHub", "IntelliJ", "VS Code", "Figma"],
-  },
-  {
-    icon: BrainCircuit,
-    title: "Core Concepts",
-    items: ["OOP", "DSA", "CRUD", "Machine Learning"],
-  },
+  { icon: Cpu, title: "Languages", items: ["Java", "Python", "C"] },
+  { icon: Wrench, title: "Tools", items: ["Git", "GitHub", "IntelliJ", "VS Code", "Figma"] },
+  { icon: BrainCircuit, title: "Core", items: ["OOP", "DSA", "ML", "CNN", "OCR"] },
 ];
 
 const projects = [
   {
-    title: "Stress Classifier using CNN",
-    tag: "Internship Project",
+    title: "Stress Classifier // CNN",
+    tag: "INTERNSHIP",
     desc: "Image-based stress classification built with Python & TensorFlow during ML internship training.",
     stack: ["Python", "TensorFlow", "CNN"],
   },
   {
-    title: "Invoice OCR Extraction — APOIES",
-    tag: "Hackathon",
+    title: "Invoice OCR // APOIES",
+    tag: "HACKATHON",
     desc: "AI-powered OCR system that auto-extracts and organizes invoice data with improved accuracy.",
     stack: ["Python", "OCR", "AI"],
   },
   {
     title: "Crop Recommendation",
-    tag: "Hackathon",
+    tag: "HACKATHON",
     desc: "Predicts ideal crops using real-time soil properties from satellite data and IoT sensors.",
     stack: ["ML", "IoT", "Team"],
   },
 ];
 
-function Section({
-  id,
-  eyebrow,
-  title,
-  children,
-}: {
-  id: string;
-  eyebrow: string;
-  title: React.ReactNode;
-  children: React.ReactNode;
-}) {
+const stats = [
+  { value: "8.3", label: "CGPA" },
+  { value: "3", label: "PROJECTS" },
+  { value: "5", label: "CERTS" },
+  { value: "3", label: "LANGUAGES" },
+];
+
+const certs = [
+  "Python Programming",
+  "Machine Learning Essentials",
+  "Java Bootcamp — DAIT",
+  "AI/ML Internship — Networkz",
+  "Data Science Fundamentals",
+];
+
+function useTypewriter(text: string, speed = 110) {
+  const [out, setOut] = useState("");
+  useEffect(() => {
+    let i = 0;
+    setOut("");
+    const id = setInterval(() => {
+      i++;
+      setOut(text.slice(0, i));
+      if (i >= text.length) clearInterval(id);
+    }, speed);
+    return () => clearInterval(id);
+  }, [text, speed]);
+  return out;
+}
+
+function SectionTitle({ eyebrow, children }: { eyebrow: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="relative mx-auto max-w-6xl px-6 py-24">
-      <div className="mb-12">
-        <div className="mb-3 flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-sky-400">
-          <span className="h-px w-8 bg-sky-400/60" />
-          {eyebrow}
-        </div>
-        <h2 className="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl md:text-5xl">
-          {title}
-        </h2>
+    <div className="mb-12 text-center">
+      <div className="mb-3 inline-flex items-center gap-2 font-mono-tech text-xs uppercase tracking-[0.4em] text-neon-cyan">
+        <span className="h-px w-8 bg-[#00f0ff]/60" />
+        {eyebrow}
+        <span className="h-px w-8 bg-[#00f0ff]/60" />
       </div>
-      {children}
-    </section>
+      <h2 className="font-display text-3xl font-black tracking-tight text-slate-50 sm:text-4xl md:text-5xl">
+        {children}
+      </h2>
+    </div>
   );
 }
 
 function Portfolio() {
+  const typed = useTypewriter("PARVEEN");
+
   return (
     <div className="relative min-h-screen overflow-hidden text-slate-200">
-      {/* Galaxy background */}
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <img
-          src={galaxy}
-          alt=""
-          className="h-full w-full object-cover opacity-70"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#05060f]/40 via-[#05060f]/70 to-[#05060f]" />
-        {Array.from({ length: 40 }).map((_, i) => (
+      {/* Background layers */}
+      <div className="pointer-events-none fixed inset-0 -z-10 bg-[#04030d]">
+        {/* radial neon lights */}
+        <div className="absolute -left-32 -top-32 h-[60vh] w-[60vh] rounded-full bg-[#00f0ff]/20 blur-[120px]" />
+        <div className="absolute -right-32 top-20 h-[55vh] w-[55vh] rounded-full bg-[#ff2bd6]/20 blur-[120px]" />
+        <div className="absolute bottom-0 left-1/3 h-[50vh] w-[50vh] rounded-full bg-[#b026ff]/20 blur-[140px]" />
+        {/* cyber grid */}
+        <div className="absolute inset-0 cyber-grid opacity-60" />
+        {/* twinkling stars */}
+        {Array.from({ length: 60 }).map((_, i) => (
           <span
             key={i}
-            className="absolute h-[2px] w-[2px] rounded-full bg-white animate-twinkle"
+            className="absolute rounded-full bg-white animate-twinkle"
             style={{
               top: `${(i * 53) % 100}%`,
               left: `${(i * 37) % 100}%`,
-              animationDelay: `${(i % 5) * 0.6}s`,
-              opacity: 0.6,
+              width: `${(i % 3) + 1}px`,
+              height: `${(i % 3) + 1}px`,
+              animationDelay: `${(i % 6) * 0.5}s`,
+            }}
+          />
+        ))}
+        {/* rising particles */}
+        {Array.from({ length: 18 }).map((_, i) => (
+          <span
+            key={`p-${i}`}
+            className="absolute bottom-0 h-1 w-1 rounded-full animate-particle"
+            style={{
+              left: `${(i * 57) % 100}%`,
+              background: i % 2 ? "#00f0ff" : "#ff2bd6",
+              boxShadow: `0 0 8px ${i % 2 ? "#00f0ff" : "#ff2bd6"}`,
+              animationDelay: `${i * 1.1}s`,
+              animationDuration: `${14 + (i % 6)}s`,
             }}
           />
         ))}
       </div>
 
-      {/* Nav */}
-      <header className="sticky top-0 z-40 border-b border-white/5 bg-[#05060f]/60 backdrop-blur-xl">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <a href="#home" className="flex items-center gap-2 font-bold tracking-tight">
-            <Sparkles className="h-5 w-5 text-sky-400" />
-            <span className="text-gradient">Muneera.P</span>
+      {/* Navbar */}
+      <header className="sticky top-0 z-40 border-b border-[#00f0ff]/15 bg-[#04030d]/70 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+          <a href="#home" className="font-display text-xl font-black tracking-wider">
+            <span className="text-neon-cyan">MUNEERA</span>
+            <span className="text-neon-pink">.DEV</span>
           </a>
-          <ul className="hidden gap-8 text-sm text-slate-400 md:flex">
-            {["About", "Skills", "Work", "Education", "Contact"].map((l) => (
+          <ul className="hidden items-center gap-2 lg:flex">
+            {NAV.map((l) => (
               <li key={l}>
                 <a
                   href={`#${l.toLowerCase()}`}
-                  className="transition hover:text-sky-300"
+                  className="btn-neon-outline rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest"
                 >
                   {l}
                 </a>
@@ -145,151 +172,148 @@ function Portfolio() {
             ))}
           </ul>
           <a
-            href="mailto:muneeraparveen2k5@gmail.com"
-            className="hidden items-center gap-2 rounded-full border border-sky-400/30 bg-sky-400/10 px-4 py-2 text-sm text-sky-200 transition hover:bg-sky-400/20 sm:inline-flex"
+            href="#contact"
+            className="lg:hidden btn-neon-outline rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-widest"
           >
-            Contact <ArrowUpRight className="h-4 w-4" />
+            Menu
           </a>
         </nav>
       </header>
 
-      {/* Hero */}
-      <section
-        id="home"
-        className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 pt-20 pb-32 md:grid-cols-2 md:pt-32"
-      >
-        <div className="animate-fade-up">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-slate-900/50 px-4 py-1.5 text-xs text-sky-300 backdrop-blur">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-sky-400 opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-sky-400" />
-            </span>
-            Available for Internships & Collabs
-          </div>
+      {/* HERO */}
+      <section id="home" className="relative mx-auto max-w-7xl px-6 pt-20 pb-24 text-center">
+        <div className="animate-fade-up mx-auto inline-flex items-center gap-2 rounded-full border border-[#00f0ff]/30 bg-[#00f0ff]/5 px-4 py-1.5 font-mono-tech text-[11px] uppercase tracking-[0.3em] text-neon-cyan">
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#00f0ff] opacity-75" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#00f0ff]" />
+          </span>
+          SYSTEM ONLINE · AVAILABLE FOR HIRE
+        </div>
 
-          <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight text-slate-50 sm:text-6xl md:text-7xl">
-            Muneera <br />
-            <span className="text-gradient">Parveen H</span>
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-slate-400">
-            AI & Data Science Student &{" "}
-            <span className="text-sky-300">Aspiring Machine Learning Engineer</span>{" "}
-            — turning data into intelligent systems.
-          </p>
+        <h1 className="animate-fade-up mt-8 font-display text-6xl font-black leading-[1.05] tracking-tight sm:text-7xl md:text-8xl">
+          <span className="text-slate-100" style={{ textShadow: "0 0 18px rgba(255,255,255,0.25)" }}>
+            MUNEERA
+          </span>
+          <br />
+          <span className="text-neon-cyan">
+            {typed}
+            <span className="caret-blink ml-2 inline-block h-[0.9em] w-[6px] translate-y-1 bg-[#00f0ff]" />
+          </span>
+        </h1>
 
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#work"
-              className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:shadow-sky-500/60"
-            >
-              View Projects
-              <ArrowUpRight className="h-4 w-4 transition group-hover:rotate-45" />
-            </a>
-            <a
-              href="/resume.pdf"
-              download
-              className="group inline-flex items-center gap-2 rounded-full border border-sky-400/40 bg-sky-400/10 px-6 py-3 text-sm font-semibold text-sky-200 backdrop-blur transition hover:bg-sky-400/20"
-            >
-              <Download className="h-4 w-4" />
-              Download Resume
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3 text-sm font-semibold text-slate-200 backdrop-blur transition hover:bg-white/10"
-            >
-              <Send className="h-4 w-4" />
-              Send Message
-            </a>
-          </div>
+        <p className="animate-fade-up mx-auto mt-8 max-w-2xl font-mono-tech text-base text-slate-300/90 sm:text-lg">
+          B.Tech AI & Data Science Student · Building intelligent systems with{" "}
+          <span className="text-neon-cyan">code</span>,{" "}
+          <span className="text-neon-pink">curiosity</span>, and a touch of{" "}
+          <span className="text-neon-purple">neon</span>.
+        </p>
 
-          <div className="mt-12 flex flex-wrap gap-6 text-sm text-slate-500">
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-sky-400" /> The Nilgiris, TN
-            </span>
-            <span className="flex items-center gap-2">
-              <Phone className="h-4 w-4 text-sky-400" /> +91 80152 07517
-            </span>
+        {/* Avatar */}
+        <div className="relative mx-auto mt-14 flex aspect-square w-64 items-center justify-center sm:w-80">
+          <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-[#00f0ff]/40" />
+          <div className="absolute inset-4 animate-spin-slow rounded-full border border-dashed border-[#ff2bd6]/40 [animation-direction:reverse]" />
+          <div className="absolute inset-8 rounded-full bg-gradient-to-tr from-[#00f0ff]/40 via-[#b026ff]/30 to-[#ff2bd6]/40 blur-2xl" />
+          <div className="relative h-[78%] w-[78%] animate-float animate-pulse-glow overflow-hidden rounded-full bg-black neon-border-cyan">
+            <img
+              src={muneera}
+              alt="Muneera Parveen"
+              className="animate-zoom-in-soft absolute inset-x-0 bottom-0 mx-auto h-[108%] w-auto object-contain"
+            />
           </div>
         </div>
 
-        {/* Photo */}
-        <div className="relative mx-auto flex aspect-square w-full max-w-md items-center justify-center">
-          <div className="absolute inset-0 animate-spin-slow rounded-full border border-dashed border-sky-400/20" />
-          <div className="absolute inset-6 animate-spin-slow rounded-full border border-dashed border-indigo-400/20 [animation-direction:reverse]" />
+        {/* Stats */}
+        <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-6 sm:grid-cols-4">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="stat-ring mx-auto flex aspect-square w-32 flex-col items-center justify-center rounded-full"
+            >
+              <span className="font-display text-3xl font-black text-neon-cyan">{s.value}</span>
+              <span className="mt-1 font-mono-tech text-[10px] uppercase tracking-[0.25em] text-slate-300">
+                {s.label}
+              </span>
+            </div>
+          ))}
+        </div>
 
-          <div className="absolute inset-10 rounded-full bg-gradient-to-tr from-sky-500/30 via-indigo-500/20 to-purple-500/30 blur-3xl" />
-
-          <div className="relative h-[78%] w-[78%] animate-float overflow-hidden rounded-full glow-ring bg-black">
-            <div className="absolute inset-0 bg-gradient-to-b from-black via-black to-black" />
-            <div className="absolute inset-0 bg-gradient-to-tr from-sky-500/10 via-transparent to-indigo-500/10" />
-            <img
-              src={muneera}
-              alt="Muneera Parveen H"
-              className="animate-zoom-in-soft absolute inset-x-0 bottom-0 mx-auto h-[105%] w-auto object-contain"
-            />
-          </div>
-
-          <div className="glass absolute -left-2 top-10 rounded-2xl px-4 py-2 text-xs text-sky-200 shadow-xl">
-            <BrainCircuit className="mr-1 inline h-4 w-4" /> ML / CNN
-          </div>
-          <div className="glass absolute -right-2 bottom-16 rounded-2xl px-4 py-2 text-xs text-indigo-200 shadow-xl">
-            <Code2 className="mr-1 inline h-4 w-4" /> Python · Java
+        {/* CTA */}
+        <div className="mx-auto mt-14 max-w-2xl">
+          <a
+            href="#contact"
+            className="btn-neon-gradient group flex items-center justify-center gap-3 rounded-full px-8 py-5 font-display text-lg font-black uppercase tracking-[0.25em]"
+          >
+            <Zap className="h-5 w-5" />
+            HIRE ME NOW
+            <ArrowUpRight className="h-5 w-5 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+          </a>
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
+            <a
+              href="/resume.pdf"
+              download
+              className="btn-neon-outline inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest"
+            >
+              <Download className="h-4 w-4" /> Download Resume
+            </a>
+            <a
+              href="#contact"
+              className="btn-neon-outline inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-widest"
+              style={{ borderColor: "rgba(255,43,214,0.5)", color: "#ffcdee" }}
+            >
+              <Send className="h-4 w-4" /> Send Message
+            </a>
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <Section
-        id="about"
-        eyebrow="About"
-        title={
-          <>
-            Curious about <span className="text-gradient">intelligent systems</span>.
-          </>
-        }
-      >
-        <div className="grid gap-8 md:grid-cols-3">
-          <p className="md:col-span-2 text-lg leading-relaxed text-slate-300">
-            I'm an Artificial Intelligence and Data Science undergrad with a
-            grounding in <span className="text-sky-300">Java, C and Python</span>.
-            I love participating in hackathons, exploring how AI translates into
-            practical impact, and building things that connect data, models and
-            people. Currently sharpening my skills in machine learning, deep
-            learning and software engineering fundamentals.
+      {/* ABOUT */}
+      <section id="about" className="relative mx-auto max-w-6xl px-6 py-24 animate-fade-up">
+        <SectionTitle eyebrow="// About Me">
+          Curious about <span className="text-cyber-gradient">intelligent systems</span>
+        </SectionTitle>
+        <div className="grid gap-6 md:grid-cols-3">
+          <p className="glass-neon md:col-span-2 rounded-2xl p-8 text-lg leading-relaxed text-slate-300">
+            I'm an{" "}
+            <span className="text-neon-cyan">Artificial Intelligence and Data Science</span>{" "}
+            undergrad fluent in Java, C and Python. I thrive in hackathons, exploring how AI
+            translates into real-world impact, and shipping things that connect data, models and
+            people. Currently leveling up in machine learning, deep learning and software
+            engineering fundamentals.
           </p>
-          <div className="glass rounded-2xl p-6">
-            <p className="text-xs uppercase tracking-widest text-sky-400">Focus</p>
+          <div className="glass-neon rounded-2xl p-6">
+            <p className="font-mono-tech text-xs uppercase tracking-widest text-neon-pink">
+              // Focus
+            </p>
             <ul className="mt-4 space-y-3 text-sm text-slate-300">
-              <li>· Machine Learning & CNNs</li>
-              <li>· Data Structures & Algorithms</li>
-              <li>· Hackathon problem-solving</li>
-              <li>· Clean, testable code</li>
+              <li>› Machine Learning & CNNs</li>
+              <li>› Data Structures & Algorithms</li>
+              <li>› Hackathon problem-solving</li>
+              <li>› Clean, testable code</li>
             </ul>
           </div>
         </div>
-      </Section>
+      </section>
 
-      {/* Skills */}
-      <Section
-        id="skills"
-        eyebrow="Skills"
-        title={<>Tools of the <span className="text-gradient">trade</span></>}
-      >
+      {/* SKILLS */}
+      <section id="skills" className="relative mx-auto max-w-6xl px-6 py-24">
+        <SectionTitle eyebrow="// Skills">
+          Tools of the <span className="text-cyber-gradient">trade</span>
+        </SectionTitle>
         <div className="grid gap-6 md:grid-cols-3">
           {skills.map((s) => (
             <div
               key={s.title}
-              className="glass group rounded-2xl p-6 transition hover:-translate-y-1 hover:border-sky-400/40"
+              className="glass-neon group rounded-2xl p-6 transition hover:-translate-y-1"
             >
-              <s.icon className="h-8 w-8 text-sky-400 transition group-hover:text-sky-300" />
-              <h3 className="mt-5 text-lg font-semibold text-slate-100">
+              <s.icon className="h-8 w-8 text-neon-cyan transition group-hover:scale-110" />
+              <h3 className="mt-5 font-display text-lg font-bold uppercase tracking-wider text-slate-100">
                 {s.title}
               </h3>
               <div className="mt-4 flex flex-wrap gap-2">
                 {s.items.map((i) => (
                   <span
                     key={i}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-slate-300"
+                    className="rounded-full border border-[#00f0ff]/30 bg-[#00f0ff]/5 px-3 py-1 font-mono-tech text-xs text-neon-cyan"
                   >
                     {i}
                   </span>
@@ -298,55 +322,32 @@ function Portfolio() {
             </div>
           ))}
         </div>
-      </Section>
+      </section>
 
-      {/* Experience + Projects */}
-      <Section
-        id="work"
-        eyebrow="Experience & Projects"
-        title={<>Building, shipping & <span className="text-gradient">learning</span></>}
-      >
-        <div className="mb-12 glass rounded-2xl p-6 md:p-8">
-          <div className="flex items-start gap-4">
-            <div className="rounded-xl bg-sky-500/10 p-3">
-              <Briefcase className="h-6 w-6 text-sky-300" />
-            </div>
-            <div>
-              <h3 className="text-xl font-semibold text-slate-100">
-                Internship — Networkz System
-              </h3>
-              <p className="mt-1 text-sm text-sky-400">AI / ML Trainee</p>
-              <p className="mt-3 text-slate-400">
-                Hands-on exposure to AI/ML technologies and modeling software
-                during practical training — strengthening problem-solving and
-                analytical skills. Also completed a 15-day Java Bootcamp at DAIT
-                covering OOP and DSA.
-              </p>
-            </div>
-          </div>
-        </div>
-
+      {/* PROJECTS */}
+      <section id="projects" className="relative mx-auto max-w-6xl px-6 py-24">
+        <SectionTitle eyebrow="// Projects">
+          Building, shipping & <span className="text-cyber-gradient">learning</span>
+        </SectionTitle>
         <div className="grid gap-6 md:grid-cols-3">
           {projects.map((p, i) => (
             <div
               key={p.title}
-              className="glass group relative overflow-hidden rounded-2xl p-6 transition hover:-translate-y-1 hover:border-indigo-400/40"
+              className="glass-neon group relative overflow-hidden rounded-2xl p-6 transition hover:-translate-y-1"
             >
-              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-sky-500/20 to-indigo-500/20 blur-2xl transition group-hover:scale-150" />
-              <span className="relative text-xs uppercase tracking-widest text-indigo-300">
+              <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br from-[#00f0ff]/30 to-[#ff2bd6]/30 blur-2xl transition group-hover:scale-150" />
+              <span className="relative font-mono-tech text-xs uppercase tracking-widest text-neon-pink">
                 0{i + 1} · {p.tag}
               </span>
-              <h3 className="relative mt-3 text-lg font-semibold text-slate-50">
+              <h3 className="relative mt-3 font-display text-lg font-bold text-slate-50">
                 {p.title}
               </h3>
-              <p className="relative mt-3 text-sm leading-relaxed text-slate-400">
-                {p.desc}
-              </p>
+              <p className="relative mt-3 text-sm leading-relaxed text-slate-400">{p.desc}</p>
               <div className="relative mt-5 flex flex-wrap gap-2">
                 {p.stack.map((s) => (
                   <span
                     key={s}
-                    className="rounded-md bg-slate-800/60 px-2 py-1 text-[11px] text-sky-200"
+                    className="rounded-md border border-[#ff2bd6]/30 bg-[#ff2bd6]/5 px-2 py-1 font-mono-tech text-[11px] text-[#ffb8ec]"
                   >
                     {s}
                   </span>
@@ -355,14 +356,40 @@ function Portfolio() {
             </div>
           ))}
         </div>
-      </Section>
+      </section>
 
-      {/* Education */}
-      <Section
-        id="education"
-        eyebrow="Education"
-        title={<>Academic <span className="text-gradient">journey</span></>}
-      >
+      {/* EXPERIENCE */}
+      <section id="experience" className="relative mx-auto max-w-6xl px-6 py-24">
+        <SectionTitle eyebrow="// Experience">
+          Where I've <span className="text-cyber-gradient">trained</span>
+        </SectionTitle>
+        <div className="glass-neon rounded-2xl p-6 md:p-8">
+          <div className="flex items-start gap-4">
+            <div className="rounded-xl bg-[#00f0ff]/10 p-3 neon-border-cyan">
+              <Briefcase className="h-6 w-6 text-neon-cyan" />
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-bold text-slate-100">
+                AI / ML Trainee — Networkz System
+              </h3>
+              <p className="mt-1 font-mono-tech text-xs uppercase tracking-widest text-neon-pink">
+                Internship · Practical Training
+              </p>
+              <p className="mt-3 text-slate-400">
+                Hands-on exposure to AI/ML technologies and modeling software — strengthening
+                problem-solving and analytical skills. Also completed a 15-day Java Bootcamp at
+                DAIT covering OOP and DSA.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* EDUCATION */}
+      <section id="education" className="relative mx-auto max-w-6xl px-6 py-24">
+        <SectionTitle eyebrow="// Education">
+          Academic <span className="text-cyber-gradient">journey</span>
+        </SectionTitle>
         <div className="space-y-4">
           {[
             {
@@ -386,32 +413,49 @@ function Portfolio() {
           ].map((e) => (
             <div
               key={e.school}
-              className="glass flex flex-col gap-3 rounded-2xl p-6 transition hover:border-sky-400/40 md:flex-row md:items-center md:justify-between"
+              className="glass-neon flex flex-col gap-3 rounded-2xl p-6 md:flex-row md:items-center md:justify-between"
             >
               <div className="flex items-start gap-4">
-                <div className="rounded-xl bg-indigo-500/10 p-3">
-                  <GraduationCap className="h-5 w-5 text-indigo-300" />
+                <div className="rounded-xl bg-[#ff2bd6]/10 p-3 neon-border-pink">
+                  <GraduationCap className="h-5 w-5 text-neon-pink" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-slate-100">{e.school}</h3>
+                  <h3 className="font-display font-bold text-slate-100">{e.school}</h3>
                   <p className="text-sm text-slate-400">{e.degree}</p>
                 </div>
               </div>
               <div className="flex gap-6 text-sm md:text-right">
-                <span className="text-slate-500">{e.date}</span>
-                <span className="font-semibold text-sky-300">{e.score}</span>
+                <span className="font-mono-tech text-slate-500">{e.date}</span>
+                <span className="font-display font-bold text-neon-cyan">{e.score}</span>
               </div>
             </div>
           ))}
         </div>
-      </Section>
+      </section>
 
-      {/* Contact / Send Message */}
-      <Section
-        id="contact"
-        eyebrow="Contact"
-        title={<>Send me a <span className="text-gradient">message</span></>}
-      >
+      {/* CERTS */}
+      <section id="certs" className="relative mx-auto max-w-6xl px-6 py-24">
+        <SectionTitle eyebrow="// Certifications">
+          Badges <span className="text-cyber-gradient">earned</span>
+        </SectionTitle>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {certs.map((c) => (
+            <div
+              key={c}
+              className="glass-neon flex items-center gap-3 rounded-xl p-4 transition hover:-translate-y-1"
+            >
+              <Award className="h-5 w-5 shrink-0 text-neon-pink" />
+              <span className="font-mono-tech text-sm text-slate-200">{c}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="relative mx-auto max-w-3xl px-6 py-24">
+        <SectionTitle eyebrow="// Contact">
+          Send a <span className="text-cyber-gradient">transmission</span>
+        </SectionTitle>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -420,54 +464,59 @@ function Portfolio() {
             const msg = encodeURIComponent(String(fd.get("message") || ""));
             window.location.href = `mailto:muneeraparveen2k5@gmail.com?subject=Hello from ${name}&body=${msg}`;
           }}
-          className="glass mx-auto grid max-w-2xl gap-4 rounded-2xl p-6 md:p-8"
+          className="glass-neon grid gap-4 rounded-2xl p-6 md:p-8"
         >
           <div className="grid gap-4 md:grid-cols-2">
             <input
               name="name"
               required
-              placeholder="Your name"
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+              placeholder="> your name"
+              className="rounded-xl border border-[#00f0ff]/25 bg-black/40 px-4 py-3 font-mono-tech text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00f0ff] focus:outline-none focus:shadow-[0_0_15px_rgba(0,240,255,0.4)]"
             />
             <input
               name="email"
               type="email"
               required
-              placeholder="Your email"
-              className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+              placeholder="> your email"
+              className="rounded-xl border border-[#00f0ff]/25 bg-black/40 px-4 py-3 font-mono-tech text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00f0ff] focus:outline-none focus:shadow-[0_0_15px_rgba(0,240,255,0.4)]"
             />
           </div>
           <textarea
             name="message"
             required
             rows={5}
-            placeholder="Your message..."
-            className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400/50 focus:outline-none"
+            placeholder="> your message..."
+            className="rounded-xl border border-[#00f0ff]/25 bg-black/40 px-4 py-3 font-mono-tech text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#00f0ff] focus:outline-none focus:shadow-[0_0_15px_rgba(0,240,255,0.4)]"
           />
           <button
             type="submit"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:shadow-sky-500/60"
+            className="btn-neon-gradient inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display text-sm font-black uppercase tracking-[0.25em]"
           >
             <Send className="h-4 w-4" />
-            Send Message
+            Transmit Message
           </button>
         </form>
-      </Section>
 
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 font-mono-tech text-sm text-slate-400">
+          <span className="flex items-center gap-2">
+            <Mail className="h-4 w-4 text-neon-cyan" /> muneeraparveen2k5@gmail.com
+          </span>
+          <span className="flex items-center gap-2">
+            <Phone className="h-4 w-4 text-neon-cyan" /> +91 80152 07517
+          </span>
+          <span className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 text-neon-cyan" /> The Nilgiris, TN
+          </span>
+        </div>
+      </section>
 
-      {/* Footer */}
-      <footer className="relative border-t border-white/5 mt-10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-6 py-16 text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-slate-50 md:text-5xl">
-            Let's <span className="text-gradient">build something</span> together.
-          </h2>
-          <a
-            href="mailto:muneeraparveen2k5@gmail.com"
-            className="inline-flex items-center gap-2 text-lg text-sky-300 hover:text-sky-200"
-          >
-            <Mail className="h-5 w-5" />
-            muneeraparveen2k5@gmail.com
-          </a>
+      {/* FOOTER */}
+      <footer className="relative border-t border-[#00f0ff]/15 mt-10">
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 px-6 py-14 text-center">
+          <div className="font-display text-2xl font-black tracking-wider">
+            <span className="text-neon-cyan">MUNEERA</span>
+            <span className="text-neon-pink">.DEV</span>
+          </div>
           <div className="flex gap-4">
             {[
               { icon: Linkedin, label: "LinkedIn", href: "#" },
@@ -478,14 +527,14 @@ function Portfolio() {
                 key={s.label}
                 href={s.href}
                 aria-label={s.label}
-                className="glass rounded-full p-3 transition hover:-translate-y-1 hover:border-sky-400/50 hover:text-sky-300"
+                className="glass-neon rounded-full p-3 text-neon-cyan transition hover:-translate-y-1"
               >
                 <s.icon className="h-5 w-5" />
               </a>
             ))}
           </div>
-          <p className="text-xs text-slate-600">
-            © {new Date().getFullYear()} Muneera Parveen H. Crafted among the stars.
+          <p className="font-mono-tech text-xs uppercase tracking-widest text-slate-600">
+            © {new Date().getFullYear()} MUNEERA.DEV · <Sparkles className="inline h-3 w-3" /> Crafted in the neon grid
           </p>
         </div>
       </footer>
