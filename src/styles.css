@@ -137,8 +137,62 @@
     border-color: var(--color-border);
   }
 
+  html { scroll-behavior: smooth; }
+
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: #05060f;
+    color: #e2e8f0;
+    -webkit-font-smoothing: antialiased;
   }
 }
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .glass {
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(96, 165, 250, 0.15);
+  }
+
+  .glow-ring {
+    box-shadow:
+      0 0 0 1px rgba(96, 165, 250, 0.35),
+      0 0 60px rgba(56, 189, 248, 0.45),
+      0 0 120px rgba(139, 92, 246, 0.35);
+  }
+
+  @keyframes zoom-in-soft {
+    0% { transform: scale(0.4); opacity: 0; filter: blur(8px); }
+    60% { opacity: 1; filter: blur(0); }
+    100% { transform: scale(1); opacity: 1; filter: blur(0); }
+  }
+  .animate-zoom-in-soft { animation: zoom-in-soft 1.6s cubic-bezier(.2,.8,.2,1) both; }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+  }
+  .animate-float { animation: float-slow 6s ease-in-out infinite; }
+
+  @keyframes spin-slow { to { transform: rotate(360deg); } }
+  .animate-spin-slow { animation: spin-slow 30s linear infinite; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+  .animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.8s ease-out both; }
+}
+
