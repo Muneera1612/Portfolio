@@ -15,6 +15,8 @@ import {
   GraduationCap,
   Briefcase,
   Sparkles,
+  Download,
+  Send,
 } from "lucide-react";
 
 export const Route = createFileRoute("/")({
