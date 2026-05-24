@@ -133,7 +133,7 @@ function Portfolio() {
             <span className="text-gradient">Muneera.P</span>
           </a>
           <ul className="hidden gap-8 text-sm text-slate-400 md:flex">
-            {["About", "Skills", "Work", "Education"].map((l) => (
+            {["About", "Skills", "Work", "Education", "Contact"].map((l) => (
               <li key={l}>
                 <a
                   href={`#${l.toLowerCase()}`}
